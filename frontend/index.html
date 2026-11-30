@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Property App</title>
+</head>
+<body>
+
+    <h1>Welcome to NestFinder</h1>
+
+    <h2>Property Listing</h2>
+
+    <input type="text" id="name"
+           placeholder="Enter Property Name">
+
+    <input type="text" id="location"
+           placeholder="Enter Location">
+
+    <button onclick="addProperty()">
+        Add Property
+    </button>
+
+    <h2>Available Properties</h2>
+
+    <div id="result"></div>
+
+    <script>
+        async function loadProperties() {
+            const response = await fetch('/api/properties');
+            const data = await response.json();
+
+            document.getElementById('result').innerHTML =
+                data.map(p =>
+                    `<p>${p.name} - ${p.location}</p>`
+                ).join('');
+        }
+
+        async function addProperty() {
+            const name = document.getElementById('name').value;
+            const location = document.getElementById('location').value;
+
+            await fetch('/api/properties', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name, location })
+            });
+
+            loadProperties();
+        }
+
+        loadProperties();
+    </script>
+
+</body>
+</html>
